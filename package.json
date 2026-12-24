@@ -1,0 +1,10 @@
+{
+  "name": "4isper.com",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static bilingual landing page for 4isper.com — no build step, deployed on Cloudflare Pages.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/site.test.mjs"
+  }
+}

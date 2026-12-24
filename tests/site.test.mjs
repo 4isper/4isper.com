@@ -1,0 +1,203 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+const PAGES = [
+  { key: 'en', file: 'index.html', lang: 'en', url: 'https://4isper.com/', primaryStore: 'apkpure' },
+  { key: 'ru', file: 'ru/index.html', lang: 'ru', url: 'https://4isper.com/ru/', primaryStore: 'rustore' },
+];
+
+const PACKAGES = [
+  'rezify',
+  'myjournaling',
+  'contactsapp',
+  'habittracker',
+  'robotfactory',
+  'planets',
+  'gravity2048',
+  'merge2048',
+];
+
+const ICONS = [
+  'rezify',
+  'myjournaling',
+  'contacts',
+  'habittracker',
+  'robotfactory',
+  'planets',
+  'gravity2048',
+  'merge2048',
+];
+
+const REQUIRED_LINKS = [
+  'https://github.com/4isper',
+  'https://boosty.to/4isper',
+  'https://www.donationalerts.com/r/4isper',
+  'https://mocksy-ashen.vercel.app',
+  'https://github.com/4isper/Mocksy',
+  'https://aether-orbit-three.vercel.app',
+  'https://yandex.ru/games/app/dudl-prygaet-360898',
+  'https://github.com/4isper/KMPMLBench',
+];
+
+const APP_CARD_RE = /<article class="app" data-app="([a-z0-9]+)">([\s\S]*?)<\/article>/g;
+const HREF_RE = /\bhref="([^"]+)"/g;
+const SRC_RE = /\bsrc="([^"]+)"/g;
+
+function appCards(html) {
+  return [...html.matchAll(APP_CARD_RE)].map((m) => {
+    const body = m[2];
+    const hrefs = [...body.matchAll(HREF_RE)].map((h) => h[1]);
+    return {
+      id: m[1],
+      body,
+      hrefs,
+      stores: hrefs.filter((h) => h.includes('rustore.ru') || h.includes('apkpure.com')),
+    };
+  });
+}
+
+function localRefs(html) {
+  const refs = [...html.matchAll(HREF_RE), ...html.matchAll(SRC_RE)].map((m) => m[1]);
+  return refs.filter((r) => !/^(https?:|mailto:|#)/.test(r));
+}
+
+function resolveLocal(ref) {
+  const clean = ref.split('#')[0].split('?')[0];
+  let rel = clean.startsWith('/') ? clean.slice(1) : clean;
+  if (rel === '' || rel.endsWith('/')) rel += 'index.html';
+  return join(ROOT, rel);
+}
+
+function assertBalancedTags(html, label) {
+  const tags = ['html', 'head', 'body', 'header', 'main', 'footer', 'section', 'nav', 'div', 'article', 'p', 'h1', 'h2', 'h3', 'span', 'a', 'ul', 'li'];
+  const stack = [];
+  const re = new RegExp(`<(/?)(${tags.join('|')})(?=[\\s>])([^>]*)>`, 'g');
+  for (const m of html.matchAll(re)) {
+    const [, closing, tag, rest] = m;
+    if (closing) {
+      const open = stack.pop();
+      assert.equal(open, tag, `${label}: closing </${tag}> does not match <${open}>`);
+    } else if (!rest.trimEnd().endsWith('/')) {
+      stack.push(tag);
+    }
+  }
+  assert.deepEqual(stack, [], `${label}: unclosed tags`);
+}
+
+for (const page of PAGES) {
+  test(`${page.key}: page exists with lang, title, description, canonical and og tags`, () => {
+    assert.ok(existsSync(join(ROOT, page.file)), `${page.file} is missing`);
+    const html = read(page.file);
+    assert.match(html, new RegExp(`<html lang="${page.lang}">`));
+    assert.match(html, /<title>[^<]{10,}<\/title>/);
+    assert.match(html, /<meta name="description" content="[^"]{50,}">/);
+    assert.match(html, new RegExp(`<link rel="canonical" href="${escapeRe(page.url)}">`));
+    assert.match(html, new RegExp(`<meta property="og:url" content="${escapeRe(page.url)}">`));
+    assert.match(html, /<meta property="og:image" content="https:\/\/4isper\.com\/assets\/og\.png">/);
+    assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+  });
+
+  test(`${page.key}: markup is well formed`, () => {
+    assertBalancedTags(read(page.file), page.file);
+  });
+
+  test(`${page.key}: eight app cards, each linked to both stores for its own package`, () => {
+    const cards = appCards(read(page.file));
+    assert.equal(cards.length, 8);
+    assert.deepEqual(cards.map((c) => c.id).sort(), [...PACKAGES].sort());
+    for (const card of cards) {
+      const expected = [
+        `https://apkpure.com/p/com.m4isper.${card.id}`,
+        `https://www.rustore.ru/catalog/app/com.m4isper.${card.id}`,
+      ];
+      assert.deepEqual([...card.stores].sort(), expected.sort(), `${card.id}: store links`);
+    }
+  });
+
+  test(`${page.key}: the primary store matches the page language`, () => {
+    for (const card of appCards(read(page.file))) {
+      const first = card.stores[0];
+      assert.ok(first.includes(page.primaryStore), `${card.id}: expected ${page.primaryStore} first, got ${first}`);
+    }
+  });
+
+  test(`${page.key}: every app card has an icon and a non-empty description`, () => {
+    for (const card of appCards(read(page.file))) {
+      assert.match(card.body, /<img[^>]+src="\/assets\/icons\/[a-z0-9]+\.webp"[^>]*>/, `${card.id}: icon`);
+      assert.match(card.body, /<p class="app-desc">[^<]{8,}<\/p>/, `${card.id}: description`);
+    }
+  });
+
+  test(`${page.key}: external links are present and open safely`, () => {
+    const html = read(page.file);
+    const hrefs = [...html.matchAll(HREF_RE)].map((m) => m[1]);
+    for (const link of REQUIRED_LINKS) assert.ok(hrefs.includes(link), `missing ${link}`);
+    for (const m of html.matchAll(/<a\b[^>]*href="https?:[^"]*"[^>]*>/g)) {
+      const tag = m[0];
+      assert.match(tag, /target="_blank"/, `no target=_blank: ${tag}`);
+      assert.match(tag, /rel="[^"]*noopener[^"]*"/, `no rel=noopener: ${tag}`);
+    }
+  });
+
+  test(`${page.key}: local references resolve to real files and no placeholder links remain`, () => {
+    const html = read(page.file);
+    assert.doesNotMatch(html, /href="(#)?"/, 'placeholder href found');
+    for (const ref of localRefs(html)) {
+      assert.ok(existsSync(resolveLocal(ref)), `broken local reference: ${ref}`);
+    }
+  });
+
+  test(`${page.key}: language switch points at the sibling page`, () => {
+    const html = read(page.file);
+    const other = page.lang === 'en' ? '/ru/' : '/';
+    assert.ok(html.includes(`href="${other}"`), `missing language link to ${other}`);
+  });
+}
+
+test('css: theme tokens, light scheme, focus ring, reduced motion, no remote assets', () => {
+  const css = read('assets/css/style.css');
+  assert.match(css, /:root\s*\{/);
+  assert.match(css, /@media \(prefers-color-scheme: light\)/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
+  assert.match(css, /:focus-visible/);
+  assert.doesNotMatch(css, /@import/);
+  assert.doesNotMatch(css, /url\(\s*['"]?https?:/);
+});
+
+test('icons: all eight webp icons exist and are referenced', () => {
+  const html = read('index.html');
+  for (const name of ICONS) {
+    const rel = `assets/icons/${name}.webp`;
+    assert.ok(existsSync(join(ROOT, rel)), `${rel} is missing`);
+    assert.ok(statSync(join(ROOT, rel)).size > 500, `${rel} looks empty`);
+    assert.ok(html.includes(`/assets/icons/${name}.webp`), `${rel} not referenced`);
+  }
+});
+
+test('og image: 1200x630 png', () => {
+  const buf = readFileSync(join(ROOT, 'assets/og.png'));
+  assert.equal(buf.toString('ascii', 1, 4), 'PNG');
+  assert.deepEqual([buf.readUInt32BE(16), buf.readUInt32BE(20)], [1200, 630]);
+});
+
+test('robots.txt and sitemap.xml list both language pages', () => {
+  const robots = read('robots.txt');
+  assert.match(robots, /Sitemap: https:\/\/4isper\.com\/sitemap\.xml/);
+  const sitemap = read('sitemap.xml');
+  assert.match(sitemap, /<urlset/);
+  assert.ok(sitemap.includes('<loc>https://4isper.com/</loc>'));
+  assert.ok(sitemap.includes('<loc>https://4isper.com/ru/</loc>'));
+  assert.match(sitemap, /<\/urlset>/);
+});
+
+test('404 page exists and links home', () => {
+  assert.ok(existsSync(join(ROOT, '404.html')));
+  assert.match(read('404.html'), /href="\/"/);
+});
