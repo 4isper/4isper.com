@@ -201,3 +201,22 @@ test('404 page exists and links home', () => {
   assert.ok(existsSync(join(ROOT, '404.html')));
   assert.match(read('404.html'), /href="\/"/);
 });
+
+test('deploy: worker serves the custom 404 page and keeps repo-only files private', () => {
+  const cfg = JSON.parse(read('wrangler.jsonc'));
+  assert.equal(cfg.name, '4isper');
+  assert.equal(cfg.assets.directory, '.');
+  assert.equal(cfg.assets.not_found_handling, '404-page');
+
+  const ignored = read('.assetsignore')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'));
+
+  for (const priv of ['tests', 'README.md', 'package.json', '.gitignore', 'wrangler.jsonc', '.assetsignore']) {
+    assert.ok(ignored.includes(priv), `${priv} must be excluded from the deployed assets`);
+  }
+  for (const pub of ['index.html', '404.html', 'ru', 'assets', 'robots.txt', 'sitemap.xml']) {
+    assert.ok(!ignored.includes(pub), `${pub} must stay public`);
+  }
+});

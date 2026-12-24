@@ -11,23 +11,31 @@
 ```
 index.html            EN-версия (корень)
 ru/index.html         RU-версия
-404.html              страница ошибки (Cloudflare Pages отдаёт её сама)
+404.html              страница ошибки (отдаётся с кодом 404 через not_found_handling)
 assets/css/style.css  все стили: токены, тёмная/светлая тема, сетки
 assets/icons/*.webp   иконки приложений, 192×192
 assets/og.png         превью для соцсетей, 1200×630
 assets/favicon.png    фавикон, 64×64
 assets/apple-touch-icon.png
 robots.txt            sitemap.xml
+wrangler.jsonc        конфиг Cloudflare Worker: статика из корня + кастомная 404
+.assetsignore         что не отдавать публично (тесты, README, конфиг)
 tests/site.test.mjs   структурные проверки (node --test)
 ```
 
-## Деплой на Cloudflare Pages
+## Деплой (Cloudflare Workers, статические ассеты)
 
-1. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Репозиторий `4isper/4isper.com`, production branch `main`.
-3. Настройки сборки: framework preset **None**, build command **пустой**, output directory **`/`**.
-4. Custom domains: `4isper.com` и `www.4isper.com` (www редиректит на апекс).
-5. Всё. Каждый push в `main` — прод, каждая ветка/PR — отдельный preview-URL.
+Сайт раздаётся воркером `4isper` как статика из корня репозитория — без сборки.
+Живой адрес до подключения домена: `https://4isper.79314053593dima.workers.dev/`.
+
+- `wrangler.jsonc`: `assets.directory: "."`, `not_found_handling: "404-page"` —
+  неизвестные пути получают `404.html` с кодом 404, `/ru` редиректится на `/ru/`.
+- `.assetsignore` прячет из раздачи `tests/`, `README.md`, `package.json`, конфиги —
+  без него всё содержимое репо торчит в открытом доступе.
+- Автодеплой: push в `main` (Workers Builds). Вручную: `npx wrangler deploy`.
+- Домен: Workers → `4isper` → Settings → Domains & Routes → Add custom domain
+  `4isper.com`; для `www` — Redirect Rule на апекс (Cloudflare → Rules → Redirect Rules).
+- `4isper.zil` → редирект на `https://4isper.com` в панели Unstoppable Domains.
 
 ## Как добавить или поправить приложение
 

@@ -1,0 +1,9 @@
+.git
+.github
+.gitignore
+.assetsignore
+.DS_Store
+tests
+README.md
+package.json
+wrangler.jsonc
