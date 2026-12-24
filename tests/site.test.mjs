@@ -213,7 +213,7 @@ test('deploy: worker serves the custom 404 page and keeps repo-only files privat
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith('#'));
 
-  for (const priv of ['tests', 'README.md', 'package.json', '.gitignore', 'wrangler.jsonc', '.assetsignore']) {
+  for (const priv of ['tests', 'README.md', 'LICENSE', 'package.json', '.gitignore', 'wrangler.jsonc', '.assetsignore']) {
     assert.ok(ignored.includes(priv), `${priv} must be excluded from the deployed assets`);
   }
   for (const pub of ['index.html', '404.html', 'ru', 'assets', 'robots.txt', 'sitemap.xml']) {
