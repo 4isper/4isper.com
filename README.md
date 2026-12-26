@@ -9,25 +9,32 @@
 ## Структура
 
 ```
-index.html            EN-версия (корень)
-ru/index.html         RU-версия
-404.html              страница ошибки (отдаётся с кодом 404 через not_found_handling)
-assets/css/style.css  все стили: токены, тёмная/светлая тема, сетки
-assets/js/lang.js     переносит текущую секцию при смене языка (≈20 строк)
-assets/icons/*.webp   иконки приложений, 192×192
-assets/og.png         превью для соцсетей, 1200×630
-assets/favicon.png    фавикон, 64×64
+index.html              EN-версия (корень)
+ru/index.html           RU-версия
+apps/<id>/index.html    EN-страница приложения (+ скриншоты, описание, факты)
+ru/apps/<id>/index.html RU-страница приложения
+404.html                страница ошибки (отдаётся с кодом 404 через not_found_handling)
+assets/css/style.css    все стили: токены, тёмная/светлая тема, сетки
+assets/js/lang.js       переносит текущую секцию при смене языка (≈30 строк)
+assets/icons/*.webp     иконки приложений, 192×192
+assets/screens/*.webp   скриншоты приложений, 480×854
+assets/og.png           превью для соцсетей, 1200×630
+assets/og/<id>.png      превью для соцсетей у страниц приложений
+assets/favicon.png      фавикон, 64×64
 assets/apple-touch-icon.png
-robots.txt            sitemap.xml
-wrangler.jsonc        конфиг Cloudflare Worker: статика из корня + кастомная 404
-.assetsignore         что не отдавать публично (тесты, README, конфиг)
-tests/site.test.mjs   структурные проверки (node --test)
+tools/apps.json         контент страниц приложений (EN/RU): имена, теглайны, реклама, блоки описания
+tools/gen_apps.py       генерирует apps/* + ru/apps/* + sitemap.xml из tools/apps.json
+tools/gen_og.py         генерирует assets/og/<id>.png из иконок и tools/apps.json
+robots.txt              sitemap.xml
+wrangler.jsonc          конфиг Cloudflare Worker: статика из корня + кастомная 404
+.assetsignore           что не отдавать публично (тесты, README, tools, конфиг)
+tests/site.test.mjs     структурные проверки (node --test)
 ```
 
 ## Деплой (Cloudflare Workers, статические ассеты)
 
 Сайт раздаётся воркером `4isper` как статика из корня репозитория — без сборки.
-Живой адрес до подключения домена: `https://4isper.79314053593dima.workers.dev/`.
+Живёт на `https://4isper.com/` (воркер также доступен на `https://4isper.79314053593dima.workers.dev/`).
 
 - `wrangler.jsonc`: `assets.directory: "."`, `not_found_handling: "404-page"` —
   неизвестные пути получают `404.html` с кодом 404, `/ru` редиректится на `/ru/`.
@@ -41,12 +48,18 @@ tests/site.test.mjs   структурные проверки (node --test)
 ## Как добавить или поправить приложение
 
 1. Иконку 192×192 положить в `assets/icons/<name>.webp`.
-2. В `index.html` и `ru/index.html` добавить/поправить блок `<article class="app" data-app="...">`:
-   - `data-app` — имя пакета без префикса `com.m4isper.`;
+2. Скриншоты (от 4 штук, портретные) — в `assets/screens/<id>-1.webp`, `-2.webp`, …
+   (480×854, WebP; сейчас взяты с RuStore, 384-пресет).
+3. В `tools/apps.json` добавить запись: `id`, `icon`, для `en` и `ru` — `name`, `tagline`,
+   `ads` и `blocks` (`{"h": …}` / `{"p": …}` / `{"ul": […]}`).
+4. `python3 tools/gen_og.py` — превью 1200×630 в `assets/og/<id>.png`.
+5. `python3 tools/gen_apps.py` — страницы `apps/<id>/` и `ru/apps/<id>/` + `sitemap.xml`.
+6. В `index.html` и `ru/index.html` добавить карточку `<article class="app" data-app="<id>">`:
+   - `<a class="app-top app-link" href="/apps/<id>/">` (в RU — `/ru/apps/<id>/`);
    - две ссылки: `https://apkpure.com/p/com.m4isper.<id>` и `https://www.rustore.ru/catalog/app/com.m4isper.<id>`;
    - **порядок магазинов зависит от языка:** в EN первым идёт APKPure (класс `store-primary`), в RU — RuStore.
-3. Обновить счётчик в шапке секции (`8 apps · Android 8+ · free`) и, если нужно, `PACKAGES` в тесте.
-4. `npm test` — должно быть зелёным.
+7. Обновить счётчик в шапке секции (`8 apps · Android 8+ · free`) и список `APP_IDS` в тесте.
+8. `npm test` — должно быть зелёным (26 проверок).
 
 ## Тесты
 
@@ -54,10 +67,12 @@ tests/site.test.mjs   структурные проверки (node --test)
 npm test   # node --test tests/site.test.mjs, Node 22+
 ```
 
-Проверяют то, что важно браузеру и поисковику: обе страницы на месте, теги сбалансированы,
+Проверяют то, что важно браузеру и поисковику: обе главные страницы на месте, теги сбалансированы,
 у каждой из 8 карточек ровно две ссылки на свой пакет и правильный «главный» магазин,
-все внешние ссылки с `target="_blank" rel="noopener"`, локальные пути существуют,
-OG-картинка 1200×630, `robots.txt` и `sitemap.xml` перечисляют обе языковые версии.
+карточки ведут на страницы приложений (обе языковые версии, canonical, og, ≥4 скриншота,
+обратная ссылка, переключатель языка, безопасные внешние ссылки), все внешние ссылки
+с `target="_blank" rel="noopener"`, локальные пути существуют, OG-картинка 1200×630,
+`robots.txt` и `sitemap.xml` перечисляют обе языковые версии и все страницы приложений.
 
 ## Лицензия
 
@@ -68,9 +83,10 @@ OG-картинка 1200×630, `robots.txt` и `sitemap.xml` перечисля�
 ## Заметки
 
 - Темы: тёмная по умолчанию, светлая — через `prefers-color-scheme: light`, токены в `:root`.
-- JS — один файл `assets/js/lang.js` (≈20 строк): при клике по `EN | RU` дописывает к ссылке
-  текущую секцию (`#apps` / `#web` / `#support`), чтобы страница открылась на том же месте,
-  а не в начале. Без скрипта переключатель работает как обычные ссылки `/` ↔ `/ru/`.
+- JS — один файл `assets/js/lang.js` (≈30 строк): при клике по `EN | RU` дописывает к ссылке
+  текущую секцию (`#apps` / `#web` / `#progress` / `#support`), чтобы страница открылась на том же
+  месте, а не в начале. На страницах приложений секций с id нет — переключатель ведёт просто
+  на соседнюю страницу того же приложения. Без скрипта переключатель работает как обычные ссылки.
   У секций `scroll-margin-top`, чтобы якорь не уходил под липкую шапку.
 - Шрифты системные, внешних запросов нет.
 - `4isper.zil` — редирект на `4isper.com` (настраивается в Unstoppable Domains), в футере просто упомянут.

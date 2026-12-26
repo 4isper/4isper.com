@@ -213,7 +213,7 @@ test('deploy: worker serves the custom 404 page and keeps repo-only files privat
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith('#'));
 
-  for (const priv of ['tests', 'README.md', 'LICENSE', 'package.json', '.gitignore', 'wrangler.jsonc', '.assetsignore']) {
+  for (const priv of ['tests', 'tools', 'README.md', 'LICENSE', 'package.json', '.gitignore', 'wrangler.jsonc', '.assetsignore']) {
     assert.ok(ignored.includes(priv), `${priv} must be excluded from the deployed assets`);
   }
   for (const pub of ['index.html', '404.html', 'ru', 'assets', 'robots.txt', 'sitemap.xml']) {
@@ -237,5 +237,66 @@ test('in-progress section lists upcoming work in both languages without promisin
     const section = html.split('id="progress"')[1].split('</section>')[0];
     assert.equal((section.match(/<article class="progress-item">/g) || []).length, 3, `${page.key}: expected three items`);
     assert.match(section, /<p class="progress-more">/, `${page.key}: expected the "also in the works" line`);
+  }
+});
+
+const APP_IDS = ['rezify', 'myjournaling', 'contactsapp', 'habittracker', 'robotfactory', 'planets', 'gravity2048', 'merge2048'];
+const appPath = (page, id) => (page.key === 'en' ? `apps/${id}/index.html` : `ru/apps/${id}/index.html`);
+
+test('index cards link to their detail pages in both languages', () => {
+  for (const page of PAGES) {
+    const html = read(page.file);
+    for (const id of APP_IDS) {
+      const href = page.key === 'en' ? `/apps/${id}/` : `/ru/apps/${id}/`;
+      assert.ok(html.includes(`href="${href}"`), `${page.key}: card ${id} does not link to ${href}`);
+    }
+  }
+});
+
+test('app pages: both languages, store order, back link, sibling lang link, screenshots, og', () => {
+  for (const page of PAGES) {
+    for (const id of APP_IDS) {
+      const file = appPath(page, id);
+      assert.ok(existsSync(join(ROOT, file)), `${file} is missing`);
+      const html = read(file);
+      assert.match(html, new RegExp(`<html lang="${page.lang}">`));
+      assertBalancedTags(html, file);
+      assert.match(html, /<h1>[^<]{2,}<\/h1>/);
+      const canonical = `https://4isper.com${page.key === 'en' ? '' : '/ru'}/apps/${id}/`;
+      assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`), `${file}: canonical`);
+
+      assert.ok(html.includes(`https://apkpure.com/p/com.m4isper.${id}`), `${file}: apkpure link`);
+      assert.ok(html.includes(`https://www.rustore.ru/catalog/app/com.m4isper.${id}`), `${file}: rustore link`);
+      const apkAt = html.indexOf(`apkpure.com/p/com.m4isper.${id}`);
+      const ruAt = html.indexOf(`rustore.ru/catalog/app/com.m4isper.${id}`);
+      const [first, second] = page.primaryStore === 'apkpure' ? [apkAt, ruAt] : [ruAt, apkAt];
+      assert.ok(first > 0 && first < second, `${file}: primary store must come first`);
+
+      const back = page.key === 'en' ? '/#apps' : '/ru/#apps';
+      assert.ok(html.includes(`href="${back}"`), `${file}: back link to ${back}`);
+      const sibling = page.key === 'en' ? `/ru/apps/${id}/` : `/apps/${id}/`;
+      assert.ok(html.includes(`href="${sibling}"`), `${file}: sibling language link ${sibling}`);
+
+      const shots = [...html.matchAll(/src="(\/assets\/screens\/[a-z0-9-]+\.webp)"/g)].map((m) => m[1]);
+      assert.ok(shots.length >= 4, `${file}: expected at least 4 screenshots, got ${shots.length}`);
+      for (const shot of shots) assert.ok(existsSync(join(ROOT, shot.slice(1))), `${file}: missing ${shot}`);
+
+      for (const ref of localRefs(html)) assert.ok(existsSync(resolveLocal(ref)), `${file}: broken local reference ${ref}`);
+      for (const m of html.matchAll(/<a\b[^>]*href="https?:[^"]*"[^>]*>/g)) {
+        assert.match(m[0], /target="_blank"/, `${file}: no target=_blank on ${m[0]}`);
+        assert.match(m[0], /rel="[^"]*noopener[^"]*"/, `${file}: no rel=noopener on ${m[0]}`);
+      }
+
+      assert.ok(html.includes(`<meta property="og:image" content="https://4isper.com/assets/og/${id}.png">`), `${file}: og image`);
+      assert.ok(existsSync(join(ROOT, `assets/og/${id}.png`)), `assets/og/${id}.png is missing`);
+    }
+  }
+});
+
+test('sitemap lists every app page in both languages', () => {
+  const sitemap = read('sitemap.xml');
+  for (const id of APP_IDS) {
+    assert.ok(sitemap.includes(`<loc>https://4isper.com/apps/${id}/</loc>`), `sitemap: EN ${id}`);
+    assert.ok(sitemap.includes(`<loc>https://4isper.com/ru/apps/${id}/</loc>`), `sitemap: RU ${id}`);
   }
 });

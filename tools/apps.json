@@ -1,0 +1,606 @@
+[
+  {
+    "id": "rezify",
+    "icon": "rezify.webp",
+    "en": {
+      "name": "Rezify",
+      "tagline": "On-device AI photo enhancer",
+      "ads": "One banner at the bottom of the main screen and in settings; a rewarded video only when you tap it.",
+      "blocks": [
+        {
+          "p": "Rezify uses advanced AI algorithms to improve the quality of your images. All processing happens entirely on your device — fast, and private by design. JPEG and PNG are supported, so photos come out sharper and more detailed."
+        },
+        {
+          "h": "Features"
+        },
+        {
+          "ul": [
+            "AI-powered image enhancement.",
+            "Fully offline processing — no internet required.",
+            "Clean, intuitive interface.",
+            "Real-time progress indicator."
+          ]
+        },
+        {
+          "p": "Turn your photos into masterpieces with Rezify!"
+        }
+      ]
+    },
+    "ru": {
+      "name": "Rezify",
+      "tagline": "Улучшение фото нейросетью прямо на устройстве",
+      "ads": "Полоса внизу на главном экране и в настройках; ролик — только по кнопке.",
+      "blocks": [
+        {
+          "p": "Rezify использует передовые алгоритмы искусственного интеллекта для повышения качества ваших изображений. Вся обработка происходит исключительно на вашем устройстве, обеспечивая высокую производительность и защищая вашу конфиденциальность. Приложение поддерживает форматы JPEG и PNG, что повышает детализацию и четкость ваших фотографий."
+        },
+        {
+          "h": "Особенности"
+        },
+        {
+          "ul": [
+            "Улучшение изображений с помощью искусственного интеллекта.",
+            "Полностью автономная обработка — интернет не требуется.",
+            "Удобный, интуитивно понятный интерфейс.",
+            "Индикатор выполнения обработки обновляется в режиме реального времени."
+          ]
+        },
+        {
+          "p": "Превратите свои фотографии в шедевры с Rezify!"
+        }
+      ]
+    }
+  },
+  {
+    "id": "myjournaling",
+    "icon": "myjournaling.webp",
+    "en": {
+      "name": "My Journaling",
+      "tagline": "Private encrypted journal: moods, photos, voice notes",
+      "ads": "None.",
+      "blocks": [
+        {
+          "p": "A private journal that keeps entries on your device only. No account, no cloud: the database is encrypted, and backups happen only when you choose."
+        },
+        {
+          "h": "Why My Journaling"
+        },
+        {
+          "ul": [
+            "Private by default. SQLCipher database, key in Android’s hardware-backed keystore. Biometric or PIN lock; content stays out of screenshots and the recents list. Re-lock immediately or after a minute. Deleted entries stay in the bin for 30 days.",
+            "A whole day in one entry. Title, text, date and time, mood from six built-in options or your own with intensity 1–5, tags, multiple photos with order and cover, voice notes with playback speed, a geotag with place name. The draft survives swiping the app away or rebooting the phone.",
+            "Find anything. Word search with query history, filters by mood, date and tag, a mood calendar, an “on this day” feed, pinning entries and deleting several at once.",
+            "Stats and trends. Current and best streak, a year heatmap, mood distribution, weekly charts, a mood calendar and tag–mood links. A separate “Year in review” screen with a card you can share.",
+            "Quick start. Widgets for recent entries, streak with a new-entry button, mood check-in with undo. App shortcut and a quick-settings tile.",
+            "Your data, your rules. Encrypted ZIP backup with a password, a daily copy to a folder you pick (last 14 kept), export the journal to Markdown and entries to Markdown and PDF. Import your own ZIP, old JSON backups, Day One and Daylio. The only network use is fetching map tiles for entries with a geotag.",
+            "Built around your rhythm. System, light or dark theme, dynamic colours, seven interface languages, reminders in several slots (skipped on days that already have an entry), a weekly summary and a goal."
+          ]
+        },
+        {
+          "p": "A journal where entries stay yours. Start with one line."
+        }
+      ]
+    },
+    "ru": {
+      "name": "Мой дневник",
+      "tagline": "Личный дневник с шифрованием: настроения, фото, голосовые",
+      "ads": "Нет.",
+      "blocks": [
+        {
+          "p": "Личный дневник, который хранит записи только на вашем устройстве. Без аккаунта и облака: база зашифрована, бэкап — только по вашему выбору."
+        },
+        {
+          "h": "Почему «Мой дневник»"
+        },
+        {
+          "ul": [
+            "Приватность по умолчанию. База SQLCipher, ключ — в аппаратном хранилище Android. Замок по биометрии или коду экрана, содержимое не попадает в скриншоты и список недавних приложений. Повторная блокировка сразу или через минуту. Удалённые записи хранятся в корзине 30 дней.",
+            "Вся жизнь дня в одной записи. Заголовок, текст, дата и время, настроение из шести встроенных или своё с интенсивностью 1–5, теги, несколько фото с порядком и обложкой, голосовые заметки со скоростью воспроизведения, геометка с названием места. Черновик сохраняется, даже если свайпнуть приложение из недавних или перезагрузить телефон.",
+            "Находите что угодно. Поиск по словам с историей запросов, фильтры по настроению, датам и тегам, календарь настроения, лента «в этот день», закрепление записей и удаление нескольких сразу.",
+            "Статистика и динамика. Серия и лучшая серия, теплокарта за год, распределение настроений, график по неделям, календарь настроения и связь тегов с настроением. Отдельный экран «Год в обзоре» с карточкой, которой можно поделиться.",
+            "Быстрый старт. Виджеты последних записей, серии с кнопкой новой записи и чек-ина настроения с отменой. Ярлык приложения и плитка быстрых настроек.",
+            "Ваши данные — ваши правила. Зашифрованный ZIP-бэкап с паролем, ежедневная копия в выбранную папку (хранятся последние 14), экспорт дневника в Markdown, а записи — в Markdown и PDF. Импорт своего ZIP, старых JSON-бэкапов, Day One и Daylio. Единственный выход в сеть — загрузка тайлов карты для записей с геометкой.",
+            "Под ваш ритм. Системная, светлая или тёмная тема, динамические цвета, семь языков интерфейса, напоминания в несколько слотов (не приходят в дни, когда запись уже есть), недельная сводка и цель."
+          ]
+        },
+        {
+          "p": "Дневник, в котором записи остаются вашими. Начните с одной строки."
+        }
+      ]
+    }
+  },
+  {
+    "id": "contactsapp",
+    "icon": "contacts.webp",
+    "en": {
+      "name": "Contacts",
+      "tagline": "Groups, duplicate merge, vCard and QR — no INTERNET permission",
+      "ads": "None.",
+      "blocks": [
+        {
+          "p": "Contacts is an address book that lives on your device. The app works fully offline: it has no internet permission, so your contacts physically cannot leave the phone. No ads, no sign-up, no analytics."
+        },
+        {
+          "h": "What it does"
+        },
+        {
+          "ul": [
+            "Address book — contact list with quick search, favourites and groups.",
+            "One-tap calls — a call button right on the contact card.",
+            "Create and edit — changes are saved to the phone’s system address book, not to an internal app store.",
+            "QR sharing — show your contact’s QR code or scan someone else’s to add details without typing.",
+            ".vcf import and export — move contacts between devices and backups.",
+            "Birthdays — reminders so you don’t miss an important date.",
+            "Widget — favourite contacts on the home screen.",
+            "Protection — lock the app with a fingerprint or face."
+          ]
+        },
+        {
+          "h": "Privacy"
+        },
+        {
+          "ul": [
+            "No INTERNET permission: data is never sent or collected.",
+            "No ads, trackers or counters.",
+            "No account, no sign-up."
+          ]
+        },
+        {
+          "p": "Adapted for phones, tablets and foldables. Free, with no in-app purchases."
+        }
+      ]
+    },
+    "ru": {
+      "name": "Контакты",
+      "tagline": "Группы, слияние дублей, vCard и QR — без разрешения INTERNET",
+      "ads": "Нет.",
+      "blocks": [
+        {
+          "p": "Контакты — это адресная книга, которая живёт на вашем устройстве. Приложение работает полностью офлайн: у него нет разрешения на интернет, поэтому контакты физически не могут покинуть телефон. Никакой рекламы, регистрации и аналитики."
+        },
+        {
+          "h": "Что умеет"
+        },
+        {
+          "ul": [
+            "Адресная книга — список контактов с быстрым поиском, избранным и группами.",
+            "Звонки в один тап — кнопка звонка прямо на карточке контакта.",
+            "Создание и редактирование — изменения сохраняются в системную адресную книгу телефона, а не во внутреннее хранилище приложения.",
+            "Обмен через QR — покажите QR-код своего контакта или отсканируйте чужой, чтобы добавить данные без ручного ввода.",
+            "Импорт и экспорт .vcf — переносите контакты между устройствами и резервными копиями.",
+            "Дни рождения — напоминания, чтобы не пропустить важную дату.",
+            "Виджет — любимые контакты на главном экране.",
+            "Защита — блокировка приложения отпечатком пальца или лицом."
+          ]
+        },
+        {
+          "h": "Конфиденциальность"
+        },
+        {
+          "ul": [
+            "Без разрешения INTERNET: данные не передаются и не собираются.",
+            "Без рекламы, трекеров и счётчиков.",
+            "Без аккаунта и регистрации."
+          ]
+        },
+        {
+          "p": "Приложение адаптировано для телефонов, планшетов и складных устройств. Бесплатно, без встроенных покупок."
+        }
+      ]
+    }
+  },
+  {
+    "id": "habittracker",
+    "icon": "habittracker.webp",
+    "en": {
+      "name": "Habit Tracker",
+      "tagline": "One-tap checkmarks, streaks and completion stats",
+      "ads": "None.",
+      "blocks": [
+        {
+          "p": "Habit Tracker helps you build the habits you want, day by day. All data stays on your device: the app works with no account, no internet and no ads."
+        },
+        {
+          "h": "Features"
+        },
+        {
+          "ul": [
+            "Habit list — name, emoji icon, colour and today’s completion status",
+            "Add and edit — name is required, emoji and colour are optional, duplicate names are not allowed",
+            "One-tap check-in — tap the checkbox to mark a habit, tap again to undo; the UI updates instantly",
+            "History calendar — a month grid with navigation; tap a past day to mark or unmark it. Future days are locked",
+            "Per-habit reminders — its own time and a separate notification channel",
+            "Stats and streaks — completion rate, current streak and a progress bar",
+            "Filters — show only done or only pending habits",
+            "Dark theme — follows the system setting"
+          ]
+        }
+      ]
+    },
+    "ru": {
+      "name": "Трекер привычек",
+      "tagline": "Отметки в одно касание, серии и статистика",
+      "ads": "Нет.",
+      "blocks": [
+        {
+          "p": "Трекер привычек помогает отслеживать привычки, которые вы хотите внедрить, день за днём. Все данные хранятся на устройстве: приложение работает без аккаунта, интернета и рекламы."
+        },
+        {
+          "h": "Возможности"
+        },
+        {
+          "ul": [
+            "Список привычек — название, иконка-эмодзи, цвет и статус выполнения за сегодня",
+            "Добавление и редактирование — название обязательно, эмодзи и цвет опционально, дубликаты названий запрещены",
+            "Отметка в одно касание — тап по чекбоксу отмечает привычку, повторный снимает отметку; интерфейс обновляется сразу",
+            "Календарь истории — сетка месяца с навигацией; тап по прошедшему дню отмечает или снимает выполнение за эту дату. Будущие дни недоступны",
+            "Напоминания для каждой привычки — своё время и отдельный канал уведомлений",
+            "Статистика и серии — процент выполнения, текущая серия дней подряд и полоса прогресса",
+            "Фильтры — показывать только выполненные или только невыполненные привычки",
+            "Тёмная тема — следует системной настройке"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "robotfactory",
+    "icon": "robotfactory.webp",
+    "en": {
+      "name": "Robot Factory",
+      "tagline": "Idle clicker with prestige, artifacts and offline progress",
+      "ads": "In-UI banner, optional rewarded video, rate-limited interstitials; can be switched off in settings for free.",
+      "blocks": [
+        {
+          "p": "Robot Factory is an idle clicker about building and automating a robotic plant. Start with a single conveyor, expand production, hire robot workers and grow your workshop into a galactic empire."
+        },
+        {
+          "h": "Core gameplay"
+        },
+        {
+          "ul": [
+            "Tap to start production and automate it — robots mine metal and assemble electronics on their own.",
+            "Unlock the tech tree: new nodes and upgrades speed up output and unlock new mechanics.",
+            "Collect quantum cores and craft artifacts with unique affixes."
+          ]
+        },
+        {
+          "h": "Offline progress"
+        },
+        {
+          "p": "Your factory keeps running while you are away. Come back to collect the resources and bonuses earned while you were gone. Perfect for those who like a quiet, unhurried pace."
+        },
+        {
+          "h": "Rewards and events"
+        },
+        {
+          "ul": [
+            "Daily rewards and login streaks.",
+            "Session bonuses at 15, 30 and 60 minutes of play.",
+            "Random events: resource meteors, energy surges, research, lucky streaks and combo multipliers.",
+            "Chests with artifacts you can upgrade, reroll or break down into cores."
+          ]
+        },
+        {
+          "h": "Depth and upgrades"
+        },
+        {
+          "ul": [
+            "Prestige: resetting the universe and ascending grants dark matter and stardust for permanent bonuses.",
+            "Paragon tree, nano levels and expeditions to distant planets.",
+            "Achievements, factory skins and an artifact collection."
+          ]
+        },
+        {
+          "h": "Support"
+        },
+        {
+          "p": "The game is fully localized into 34 languages."
+        },
+        {
+          "p": "Grow the plant at your own pace!"
+        },
+        {
+          "p": "Become the chief engineer and build the largest robot factory in the universe. Start right now!"
+        }
+      ]
+    },
+    "ru": {
+      "name": "Фабрика Роботов",
+      "tagline": "Idle-кликер с престижем, артефактами и офлайн-прогрессом",
+      "ads": "Блок в интерфейсе, ролик за награду по желанию, межстраничная с лимитами; отключается в настройках бесплатно.",
+      "blocks": [
+        {
+          "p": "Фабрика Роботов — увлекательная idle-игра (кликер) про постройку и автоматизацию роботизированного завода. Начните с одного конвейера, расширяйте производство, нанимайте роботов-рабочих и превращайте свою мастерскую в галактическую империю."
+        },
+        {
+          "h": "Основной геймплей"
+        },
+        {
+          "ul": [
+            "Тапайте, чтобы запускать производство, и автоматизируйте его — роботы сами добывают металл и собирают электронику.",
+            "Открывайте дерево технологий: новые узлы и улучшения ускоряют выпуск и открывают механики.",
+            "Собирайте квантовые ядра и создавайте артефакты с уникальными аффиксами."
+          ]
+        },
+        {
+          "h": "Офлайн-прогресс"
+        },
+        {
+          "p": "Ваша фабрика работает даже когда вы не в игре. Возвращайтесь — и забирайте накопленные ресурсы и бонусы за время отсутствия. Идеально для тех, кто ценит тихий, неторопливый темп."
+        },
+        {
+          "h": "Награды и события"
+        },
+        {
+          "ul": [
+            "Ежедневные награды и серии (стрик) за вход.",
+            "Сессионные бонусы за 15/30/60 минут игры.",
+            "Случайные события: метеоры с ресурсами, всплески энергии, исследования, полосы удачи и комбо-множители.",
+            "Сундуки с артефактами, которые можно улучшать, перекатывать и разбирать на ядра."
+          ]
+        },
+        {
+          "h": "Глубина и прокачка"
+        },
+        {
+          "ul": [
+            "Престиж: сброс вселенной и вознесение дают тёмную материю и звёздную пыль для постоянных бонусов.",
+            "Парагон-дерево, нано-уровни и экспедиции к дальним планетам.",
+            "Достижения, скины для фабрики и коллекция артефактов."
+          ]
+        },
+        {
+          "h": "Поддержка"
+        },
+        {
+          "p": "Игра полностью локализована на 34 языка."
+        },
+        {
+          "p": "Развивайте завод в своём темпе!"
+        },
+        {
+          "p": "Станьте главным инженером и постройте крупнейшую фабрику роботов во вселенной. Начните прямо сейчас!"
+        }
+      ]
+    }
+  },
+  {
+    "id": "planets",
+    "icon": "planets.webp",
+    "en": {
+      "name": "Planets",
+      "tagline": "NASA astronomy photo of the day, endless grid",
+      "ads": "None.",
+      "blocks": [
+        {
+          "p": "Planets — a new photo of the Universe from NASA every day."
+        },
+        {
+          "h": "What’s inside"
+        },
+        {
+          "ul": [
+            "Astronomy Picture of the Day (APOD) photo and video",
+            "Explanations from professional astronomers with source links",
+            "Full-screen viewing with zoom — inspect craters and nebulae in detail",
+            "Works offline: issues are saved and open without internet",
+            "A dark cosmic theme"
+          ]
+        },
+        {
+          "p": "Rediscover space — free, no sign-up, no ads."
+        },
+        {
+          "p": "Data: NASA’s open archive science.nasa.gov"
+        }
+      ]
+    },
+    "ru": {
+      "name": "Планеты",
+      "tagline": "Фото дня NASA бесконечной лентой",
+      "ads": "Нет.",
+      "blocks": [
+        {
+          "p": "Планеты — каждый день новое фото Вселенной от NASA."
+        },
+        {
+          "h": "Что внутри"
+        },
+        {
+          "ul": [
+            "Фото и видео дня Astronomy Picture of the Day (APOD)",
+            "Объяснения профессиональных астрономов со ссылками на источники",
+            "Полноэкранный просмотр с приближением — рассмотри кратеры и туманности в деталях",
+            "Работа без интернета: выпуски сохраняются и открываются офлайн",
+            "Тёмная космическая тема"
+          ]
+        },
+        {
+          "p": "Открой космос заново — бесплатно, без регистрации и рекламы."
+        },
+        {
+          "p": "Данные: открытый архив NASA science.nasa.gov"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gravity2048",
+    "icon": "gravity2048.webp",
+    "en": {
+      "name": "Gravity 2048",
+      "tagline": "2048 with physics — falling, merging balls",
+      "ads": "One narrow banner at the bottom of the game screen.",
+      "blocks": [
+        {
+          "p": "Ready to see a familiar puzzle from a different angle? Forget the boring 4×4 grid. Welcome to Gravity 2048 — a fast-moving game where physics and gravity rule."
+        },
+        {
+          "h": "How to play"
+        },
+        {
+          "p": "Aim and drop numbered balls onto the board."
+        },
+        {
+          "p": "Collide equal numbers to merge them into a ball of double value (2 + 2 = 4, 4 + 4 = 8… all the way to 2048 and beyond!)."
+        },
+        {
+          "p": "Be careful: balls bounce, roll and behave like the real thing."
+        },
+        {
+          "p": "Don’t let the shapes fill the glass to the top — keep them below the danger zone!"
+        },
+        {
+          "h": "Why Gravity 2048"
+        },
+        {
+          "p": "Honest physics: balls collide, spin and ricochet realistically thanks to an advanced simulation engine."
+        },
+        {
+          "p": "Dynamic gameplay: read trajectories, trigger chain merges and watch balls slip through gaps between each other."
+        },
+        {
+          "p": "Pure anti-stress: smooth animations, rich colours and addictive play help you unwind after a long day."
+        },
+        {
+          "p": "Chasing records: your best score is saved locally on the device. Beat your own record!"
+        },
+        {
+          "p": "Free and offline: a perfect time-killer for the metro or a queue."
+        },
+        {
+          "p": "Test your dexterity and spatial thinking. Can you master gravity and reach the coveted 2048 ball?"
+        },
+        {
+          "p": "Download Gravity 2048 now and start your physics adventure!"
+        }
+      ]
+    },
+    "ru": {
+      "name": "Гравитация 2048",
+      "tagline": "2048 с физикой: шары падают и сливаются",
+      "ads": "Одна узкая полоса внизу игрового экрана.",
+      "blocks": [
+        {
+          "p": "Готовы взглянуть на любимую головоломку под другим углом? Забудьте про скучную квадратную сетку 4х4. Добро пожаловать в Гравитация 2048 — динамичную игру, где миром правят законы физики и гравитации!"
+        },
+        {
+          "h": "Как играть"
+        },
+        {
+          "p": "Цельтесь и бросайте цифровые шары на игровое поле."
+        },
+        {
+          "p": "Сталкивайте одинаковые числа, чтобы объединить их в шар удвоенного номинала (2 + 2 = 4, 4 + 4 = 8... и так до 2048 и далее!)."
+        },
+        {
+          "p": "Будьте аккуратны: шары упруго пружинят, перекатываются и ведут себя как настоящие."
+        },
+        {
+          "p": "Не позволяйте фигурам заполнить стакан до самого верха — удерживайте их ниже опасной зоны!"
+        },
+        {
+          "h": "Особенности игры"
+        },
+        {
+          "p": "Честная физика: Шары реалистично сталкиваются, крутятся и рикошетят благодаря продвинутому движку симуляции."
+        },
+        {
+          "p": "Динамичный геймплей: Просчитывайте траектории, запускайте цепные реакции мержей и наблюдайте, как шары находят лазейки друг между другом."
+        },
+        {
+          "p": "Полный антистресс: Плавные анимации, сочные цвета и залипательный игровой процесс помогут расслабиться после тяжелого дня."
+        },
+        {
+          "p": "Борьба за рекорды: Игра сохраняет ваш лучший результат локально на устройстве. Побейте собственный рекорд!"
+        },
+        {
+          "p": "Играйте бесплатно и без интернета: Идеальный таймкиллер для поездок в метро или ожидания в очередях."
+        },
+        {
+          "p": "Проверьте свою ловкость и пространственное мышление. Сможете ли вы совладать с гравитацией и добраться до заветного шара 2048?"
+        },
+        {
+          "p": "Скачайте Гравитация 2048 прямо сейчас и начните свое физическое приключение!"
+        }
+      ]
+    }
+  },
+  {
+    "id": "merge2048",
+    "icon": "merge2048.webp",
+    "en": {
+      "name": "2048 Merge",
+      "tagline": "Classic 2048 with a dark theme",
+      "ads": "One narrow banner at the bottom of the game screen.",
+      "blocks": [
+        {
+          "p": "Welcome to the definitive take on the legendary number puzzle."
+        },
+        {
+          "p": "2048 Merge is a minimalist, stylish and remarkably responsive game for people who value aesthetics, smooth performance and eye comfort. No cluttered interface — just clean logic and flawless play."
+        },
+        {
+          "h": "How to play?"
+        },
+        {
+          "p": "Swipe tiles in all four directions (up, down, left, right). When two tiles with the same number touch, they merge instantly into one with double the value! Reach the coveted 2048 tile… then challenge yourself to go even further!"
+        },
+        {
+          "h": "Why this version of 2048?"
+        },
+        {
+          "ul": [
+            "Flawless responsiveness: forget lag. An innovative gesture pipeline reacts to the slightest flick instantly.",
+            "Smart animation: tiles don’t teleport — they glide across the screen for a pleasant tactile feel.",
+            "Premium dark theme: a dedicated night palette with soft stepped contrast. Play before bed without eye strain.",
+            "Reliable high scores: your best game is never lost. Progress and records save instantly and safely on the device."
+          ]
+        },
+        {
+          "p": "Train your brain, beat your own records on the way to work or unwind after a long day."
+        },
+        {
+          "p": "Install 2048 Merge now and feel how a perfect puzzle should play!"
+        }
+      ]
+    },
+    "ru": {
+      "name": "2048 Слияние",
+      "tagline": "Классическая 2048 с тёмной темой",
+      "ads": "Одна узкая полоса внизу игрового экрана.",
+      "blocks": [
+        {
+          "p": "Добро пожаловать в идеальное воплощение легендарной математической головоломки!"
+        },
+        {
+          "p": "Слияние 2048 — это минималистичная, стильная и невероятно отзывчивая игра, созданная для тех, кто ценит эстетику, плавность работы и комфорт для глаз. Никакого перегруженного интерфейса, только чистая логика и безупречный игровой процесс."
+        },
+        {
+          "h": "Как играть?"
+        },
+        {
+          "p": "Сдвигайте плитки во все четыре стороны (вверх, вниз, влево, вправо). Когда две плитки с одинаковыми числами соприкасаются, они мгновенно объединяются в одну с удвоенным значением! Дойдите до заветной плитки 2048... а затем бросьте себе вызов и попробуйте набрать еще больше!"
+        },
+        {
+          "h": "Почему именно эта версия 2048?"
+        },
+        {
+          "ul": [
+            "Безупречная отзывчивость: Забудьте про задержки. Инновационная обработка жестов реагирует на малейшее движение вашего пальца мгновенно.",
+            "Умная анимация: Плитки не просто «телепортируются» — они плавно летают по экрану, создавая приятный тактильный эффект.",
+            "Премиальная Темная Тема: Мы разработали специальную ночную палитру с мягким ступенчатым контрастом. Играйте перед сном без усталости и напряжения для глаз.",
+            "Надежное сохранение рекордов: Ваша лучшая игра никогда не сотрется. Прогресс и рекорд мгновенно и безопасно сохраняются на устройстве."
+          ]
+        },
+        {
+          "p": "Тренируйте свой мозг, бейте собственные рекорды по пути на работу или расслабляйтесь вечером после тяжелого дня."
+        },
+        {
+          "p": "Установите Слияние 2048 прямо сейчас и прочувствуйте, как должна работать идеальная головоломка!"
+        }
+      ]
+    }
+  }
+]

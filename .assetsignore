@@ -4,6 +4,7 @@
 .assetsignore
 .DS_Store
 tests
+tools
 README.md
 LICENSE
 package.json
