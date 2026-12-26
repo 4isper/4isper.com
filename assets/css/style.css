@@ -258,6 +258,7 @@ p {
 .section {
   padding-block: 72px;
   border-top: 1px solid var(--border);
+  scroll-margin-top: 76px;
 }
 
 .section-head {
@@ -546,6 +547,7 @@ p {
 
   .section {
     padding-block: 56px;
+    scroll-margin-top: 66px;
   }
 
   .header-inner {
