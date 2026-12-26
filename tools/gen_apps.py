@@ -89,11 +89,16 @@ def page_url(lang: str) -> str:
     return f'{SITE}/ru/' if lang == 'ru' else f'{SITE}/'
 
 
-def shots_for(app_id: str) -> list:
+def shots_for(app_id: str, lang: str) -> tuple[list, str]:
+    folder = 'assets/screens-en' if lang == 'en' else 'assets/screens'
     found = []
-    for path in (ROOT / 'assets/screens').glob(f'{app_id}-*.webp'):
+    for path in (ROOT / folder).glob(f'{app_id}-*.webp'):
         found.append((int(path.stem.rsplit('-', 1)[1]), path.name))
-    return [name for _, name in sorted(found)]
+    if not found and lang == 'en':
+        folder = 'assets/screens'
+        for path in (ROOT / folder).glob(f'{app_id}-*.webp'):
+            found.append((int(path.stem.rsplit('-', 1)[1]), path.name))
+    return [name for _, name in sorted(found)], folder
 
 
 def render_blocks(blocks: list) -> str:
@@ -140,9 +145,9 @@ def render_page(lang: str, app: dict) -> str:
     else:
         primary, secondary = (apkpure, 'APKPure'), (rustore, 'RuStore')
 
-    shots = shots_for(app_id)
+    shots, shots_dir = shots_for(app_id, lang)
     shots_html = '\n'.join(
-        f'            <img src="/assets/screens/{name_file}" width="480" height="854" '
+        f'            <img src="/{shots_dir}/{name_file}" width="480" height="854" '
         f'alt="{attr(f"{name} — {ui["shot_alt"]} {i}")}" loading="lazy">'
         for i, name_file in enumerate(shots, 1)
     )
@@ -282,9 +287,10 @@ def write_sitemap() -> None:
 def main() -> None:
     for app in APPS:
         app_id = app['id']
-        shots = shots_for(app_id)
-        if len(shots) < 4:
-            raise SystemExit(f'{app_id}: expected at least 4 screenshots in assets/screens, found {len(shots)}')
+        for lang in ('en', 'ru'):
+            shots, folder = shots_for(app_id, lang)
+            if len(shots) < 4:
+                raise SystemExit(f'{app_id} ({lang}): expected at least 4 screenshots in {folder}, found {len(shots)}')
         og = ROOT / 'assets/og' / f'{app_id}.png'
         if not og.exists():
             raise SystemExit(f'{app_id}: missing {og.relative_to(ROOT)} (run tools/gen_og.py)')

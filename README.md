@@ -17,7 +17,8 @@ ru/apps/<id>/index.html RU-страница приложения
 assets/css/style.css    все стили: токены, тёмная/светлая тема, сетки
 assets/js/lang.js       переносит текущую секцию при смене языка (≈30 строк)
 assets/icons/*.webp     иконки приложений, 192×192
-assets/screens/*.webp   скриншоты приложений, 480×854
+assets/screens/*.webp   скриншоты приложений, 480×854 (EN/RU общие)
+assets/screens-en/*.webp  опционально: английские скриншоты только для EN-страниц
 assets/og.png           превью для соцсетей, 1200×630
 assets/og/<id>.png      превью для соцсетей у страниц приложений
 assets/favicon.png      фавикон, 64×64
@@ -49,7 +50,9 @@ tests/site.test.mjs     структурные проверки (node --test)
 
 1. Иконку 192×192 положить в `assets/icons/<name>.webp`.
 2. Скриншоты (от 4 штук, портретные) — в `assets/screens/<id>-1.webp`, `-2.webp`, …
-   (480×854, WebP; сейчас взяты с RuStore, 384-пресет).
+   (480×854, WebP; сейчас взяты с RuStore, 384-пресет). Если для EN есть отдельный
+   англоязычный набор — клади его в `assets/screens-en/<id>-N.webp`: генератор
+   подхватит его автоматически, для RU останутся общие.
 3. В `tools/apps.json` добавить запись: `id`, `icon`, для `en` и `ru` — `name`, `tagline`,
    `ads` и `blocks` (`{"h": …}` / `{"p": …}` / `{"ul": […]}`).
 4. `python3 tools/gen_og.py` — превью 1200×630 в `assets/og/<id>.png`.
