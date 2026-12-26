@@ -440,6 +440,49 @@ p {
   text-underline-offset: 3px;
 }
 
+/* In progress */
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px 28px;
+}
+
+.progress-item {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.progress-item h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.progress-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.progress-item p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.progress-more {
+  margin-top: 26px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
 /* Support */
 .support {
   display: flex;

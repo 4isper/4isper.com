@@ -220,3 +220,22 @@ test('deploy: worker serves the custom 404 page and keeps repo-only files privat
     assert.ok(!ignored.includes(pub), `${pub} must stay public`);
   }
 });
+
+test('in-progress section lists upcoming work in both languages without promising dates', () => {
+  const words = {
+    en: ['In progress', 'no dates', 'MyFinances', 'Rezify', 'Messages'],
+    ru: ['В работе', 'без сроков', 'MyFinances', 'Rezify', 'Сообщения'],
+  };
+  const shared = ['Flappy Pigeon', 'ClassicSnake', 'PixelFlood', 'Aero', 'Runekeep'];
+
+  for (const page of PAGES) {
+    const html = read(page.file);
+    assert.match(html, /<section class="section" id="progress">/, `${page.key}: progress section is missing`);
+    for (const word of [...words[page.key], ...shared]) {
+      assert.ok(html.includes(word), `${page.key}: missing "${word}"`);
+    }
+    const section = html.split('id="progress"')[1].split('</section>')[0];
+    assert.equal((section.match(/<article class="progress-item">/g) || []).length, 3, `${page.key}: expected three items`);
+    assert.match(section, /<p class="progress-more">/, `${page.key}: expected the "also in the works" line`);
+  }
+});
