@@ -44,6 +44,7 @@ UI = {
         'shot_alt': 'screenshot',
         'title': '{name} — Android app by 4isper',
         'description': '{name} — {tagline}. Free on APKPure and RuStore.',
+        'web_btn': 'Play in browser',
         'other': 'ru',
     },
     'ru': {
@@ -65,6 +66,7 @@ UI = {
         'shot_alt': 'скриншот',
         'title': '{name} — Android-приложение от 4isper',
         'description': '{name} — {tagline}. Бесплатно в RuStore и APKPure.',
+        'web_btn': 'Играть в браузере',
         'other': 'en',
     },
 }
@@ -145,6 +147,10 @@ def render_page(lang: str, app: dict) -> str:
     else:
         primary, secondary = (apkpure, 'APKPure'), (rustore, 'RuStore')
 
+    web_btn = ''
+    if app.get('web_url'):
+        web_btn = f'\n        <a class="btn" href="{app["web_url"]}" target="_blank" rel="noopener">{esc(ui["web_btn"])} ↗</a>'
+
     shots, shots_dir = shots_for(app_id, lang)
     shots_html = '\n'.join(
         f'            <img src="/{shots_dir}/{name_file}" width="480" height="854" '
@@ -215,7 +221,7 @@ def render_page(lang: str, app: dict) -> str:
 
       <div class="actions app-actions">
         <a class="btn btn-primary" href="{primary[0]}" target="_blank" rel="noopener">{primary[1]} ↗</a>
-        <a class="btn" href="{secondary[0]}" target="_blank" rel="noopener">{secondary[1]} ↗</a>
+        <a class="btn" href="{secondary[0]}" target="_blank" rel="noopener">{secondary[1]} ↗</a>{web_btn}
       </div>
 
       <dl class="facts">

@@ -43,6 +43,7 @@ const REQUIRED_LINKS = [
   'https://github.com/4isper/Mocksy',
   'https://aether-orbit-three.vercel.app',
   'https://yandex.ru/games/app/dudl-prygaet-360898',
+  'https://yandex.ru/games/app/fabrika-robotov-557386',
   'https://github.com/4isper/KMPMLBench',
 ];
 
@@ -289,6 +290,10 @@ test('app pages: both languages, store order, back link, sibling lang link, scre
 
       assert.ok(html.includes(`<meta property="og:image" content="https://4isper.com/assets/og/${id}.png">`), `${file}: og image`);
       assert.ok(existsSync(join(ROOT, `assets/og/${id}.png`)), `assets/og/${id}.png is missing`);
+
+      if (id === 'robotfactory') {
+        assert.ok(html.includes('https://yandex.ru/games/app/fabrika-robotov-557386'), `${file}: browser version link`);
+      }
     }
   }
 });
@@ -298,5 +303,17 @@ test('sitemap lists every app page in both languages', () => {
   for (const id of APP_IDS) {
     assert.ok(sitemap.includes(`<loc>https://4isper.com/apps/${id}/</loc>`), `sitemap: EN ${id}`);
     assert.ok(sitemap.includes(`<loc>https://4isper.com/ru/apps/${id}/</loc>`), `sitemap: RU ${id}`);
+  }
+});
+
+test('web section lists five projects, including Robot Factory on Yandex Games', () => {
+  const gameUrl = 'https://yandex.ru/games/app/fabrika-robotov-557386';
+  for (const page of PAGES) {
+    const html = read(page.file);
+    const web = html.split('id="web"')[1].split('</section>')[0];
+    assert.equal((web.match(/<article class="web-card">/g) || []).length, 5, `${page.key}: expected five web cards`);
+    assert.ok(web.includes(gameUrl), `${page.key}: missing Robot Factory on Yandex Games`);
+    const count = page.key === 'en' ? '5 projects' : '5 проектов';
+    assert.ok(web.includes(count), `${page.key}: counter should say "${count}"`);
   }
 });

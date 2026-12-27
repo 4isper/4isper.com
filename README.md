@@ -62,7 +62,7 @@ tests/site.test.mjs     структурные проверки (node --test)
    - две ссылки: `https://apkpure.com/p/com.m4isper.<id>` и `https://www.rustore.ru/catalog/app/com.m4isper.<id>`;
    - **порядок магазинов зависит от языка:** в EN первым идёт APKPure (класс `store-primary`), в RU — RuStore.
 7. Обновить счётчик в шапке секции (`8 apps · Android 8+ · free`) и список `APP_IDS` в тесте.
-8. `npm test` — должно быть зелёным (26 проверок).
+8. `npm test` — должно быть зелёным (27 проверок).
 
 ## Тесты
 
