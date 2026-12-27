@@ -317,3 +317,13 @@ test('web section lists five projects, including Robot Factory on Yandex Games',
     assert.ok(web.includes(count), `${page.key}: counter should say "${count}"`);
   }
 });
+
+test('support block credits the author with the Boosty portrait', () => {
+  for (const page of PAGES) {
+    const html = read(page.file);
+    const section = html.split('id="support"')[1].split('</section>')[0];
+    assert.ok(section.includes('src="/assets/avatar.webp"'), `${page.key}: avatar image missing in support block`);
+    assert.match(section, /<p class="support-sign">[^<]{10,}<\/p>/, `${page.key}: author signature missing`);
+  }
+  assert.ok(existsSync(join(ROOT, 'assets/avatar.webp')), 'assets/avatar.webp is missing');
+});

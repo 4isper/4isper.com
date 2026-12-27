@@ -521,6 +521,29 @@ p {
   line-height: 1.6;
 }
 
+.support-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.support-avatar {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface-2);
+  object-fit: cover;
+}
+
+.support-sign {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
 .support-actions {
   display: flex;
   flex-wrap: wrap;
