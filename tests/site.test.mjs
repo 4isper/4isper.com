@@ -324,6 +324,8 @@ test('support block credits the author with the Boosty portrait', () => {
     const section = html.split('id="support"')[1].split('</section>')[0];
     assert.ok(section.includes('src="/assets/avatar.webp"'), `${page.key}: avatar image missing in support block`);
     assert.match(section, /<p class="support-sign">[^<]{10,}<\/p>/, `${page.key}: author signature missing`);
+    const name = page.key === 'en' ? 'Dmitrii — ' : 'Дмитрий — ';
+    assert.ok(section.includes(`<p class="support-sign">${name}`), `${page.key}: signature should start with "${name}"`);
   }
   assert.ok(existsSync(join(ROOT, 'assets/avatar.webp')), 'assets/avatar.webp is missing');
 });
