@@ -278,7 +278,7 @@ test('app pages: both languages, store order, back link, sibling lang link, scre
       const sibling = page.key === 'en' ? `/ru/apps/${id}/` : `/apps/${id}/`;
       assert.ok(html.includes(`href="${sibling}"`), `${file}: sibling language link ${sibling}`);
 
-      const shots = [...html.matchAll(/src="(\/assets\/screens\/[a-z0-9-]+\.webp)"/g)].map((m) => m[1]);
+      const shots = [...html.matchAll(/src="(\/assets\/screens(?:-en)?\/[a-z0-9-]+\.webp)"/g)].map((m) => m[1]);
       assert.ok(shots.length >= 4, `${file}: expected at least 4 screenshots, got ${shots.length}`);
       for (const shot of shots) assert.ok(existsSync(join(ROOT, shot.slice(1))), `${file}: missing ${shot}`);
 
@@ -328,4 +328,17 @@ test('support block credits the author with the Boosty portrait', () => {
     assert.ok(section.includes(`<p class="support-sign">${name}`), `${page.key}: signature should start with "${name}"`);
   }
   assert.ok(existsSync(join(ROOT, 'assets/avatar.webp')), 'assets/avatar.webp is missing');
+});
+
+test('EN My Journaling page uses the English screenshot set, RU keeps the shared one', () => {
+  const en = read('apps/myjournaling/index.html');
+  const ru = read('ru/apps/myjournaling/index.html');
+  const enShots = [...en.matchAll(/src="(\/assets\/screens-en\/myjournaling-\d+\.webp)"/g)].map((m) => m[1]);
+  assert.equal(enShots.length, 5, 'EN page should reference five screens-en images');
+  assert.ok(!en.includes('/assets/screens/myjournaling-'), 'EN page must not fall back to shared screenshots');
+  for (let n = 1; n <= 5; n++) {
+    assert.ok(existsSync(join(ROOT, `assets/screens-en/myjournaling-${n}.webp`)), `missing assets/screens-en/myjournaling-${n}.webp`);
+  }
+  assert.ok(ru.includes('/assets/screens/myjournaling-1.webp'), 'RU page keeps the shared screenshot set');
+  assert.ok(!ru.includes('/assets/screens-en/'), 'RU page must not use the EN screenshot set');
 });
