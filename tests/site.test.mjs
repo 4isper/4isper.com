@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -341,4 +341,18 @@ test('EN My Journaling page uses the English screenshot set, RU keeps the shared
   }
   assert.ok(ru.includes('/assets/screens/myjournaling-1.webp'), 'RU page keeps the shared screenshot set');
   assert.ok(!ru.includes('/assets/screens-en/'), 'RU page must not use the EN screenshot set');
+});
+
+test('every app with an EN screenshot set uses it on the EN page and only there', () => {
+  const dir = join(ROOT, 'assets/screens-en');
+  const ids = existsSync(dir) ? [...new Set(readdirSync(dir).map((f) => f.split('-')[0]))].sort() : [];
+  assert.ok(ids.includes('myjournaling') && ids.includes('merge2048'), `unexpected EN sets: ${ids.join(', ')}`);
+  for (const id of ids) {
+    const en = read(`apps/${id}/index.html`);
+    const ru = read(`ru/apps/${id}/index.html`);
+    assert.ok(en.includes(`/assets/screens-en/${id}-1.webp`), `${id}: EN page should use screens-en`);
+    assert.ok(!new RegExp(`/assets/screens/${id}-`).test(en), `${id}: EN page must not fall back to shared`);
+    assert.ok(ru.includes(`/assets/screens/${id}-1.webp`), `${id}: RU page keeps the shared set`);
+    assert.ok(!ru.includes('/assets/screens-en/'), `${id}: RU page must not use the EN set`);
+  }
 });
