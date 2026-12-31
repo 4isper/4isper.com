@@ -16,6 +16,18 @@ APPS = json.loads((ROOT / 'tools/apps.json').read_text(encoding='utf-8'))
 SITE = 'https://4isper.com'
 
 
+INIT_SCRIPT = '''  <meta name="theme-color" content="#0a0b0d" id="theme-color">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('theme');
+        const theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    })();
+  </script>'''
+
+
 def esc(text: str) -> str:
     return html.escape(text, quote=False)
 
@@ -33,6 +45,9 @@ UI = {
         'nav_aria': 'Main',
         'nav': [('Apps', '/#apps', 'nav-link nav-link-primary'), ('Web', '/#web', 'nav-link'), ('Support', '/#support', 'nav-link')],
         'lang_aria': 'Language',
+        'theme_aria': 'Switch theme',
+        'theme_to_light': 'Switch to light theme',
+        'theme_to_dark': 'Switch to dark theme',
         'footer_aria': 'Elsewhere',
         'back': '← All apps',
         'back_href': '/#apps',
@@ -55,6 +70,9 @@ UI = {
         'nav_aria': 'Основная навигация',
         'nav': [('Приложения', '/ru/#apps', 'nav-link nav-link-primary'), ('Web', '/ru/#web', 'nav-link'), ('Поддержка', '/ru/#support', 'nav-link')],
         'lang_aria': 'Язык',
+        'theme_aria': 'Сменить тему',
+        'theme_to_light': 'Включить светлую тему',
+        'theme_to_dark': 'Включить тёмную тему',
         'footer_aria': 'Ссылки',
         'back': '← Все приложения',
         'back_href': '/ru/#apps',
@@ -158,6 +176,12 @@ def render_page(lang: str, app: dict) -> str:
         for i, name_file in enumerate(shots, 1)
     )
 
+    init_script = INIT_SCRIPT
+    theme_btn = f"""        <button class="theme-toggle" type="button" hidden aria-label="{attr(ui['theme_aria'])}" title="{attr(ui['theme_aria'])}" data-label-to-light="{attr(ui['theme_to_light'])}" data-label-to-dark="{attr(ui['theme_to_dark'])}">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        </button>"""
+
     footer = '\n'.join(
         f'        <a href="{href}" target="_blank" rel="noopener">{esc(label)}</a>' for label, href in FOOTER_LINKS
     )
@@ -173,8 +197,7 @@ def render_page(lang: str, app: dict) -> str:
   <link rel="alternate" hreflang="en" href="{en_link}">
   <link rel="alternate" hreflang="ru" href="{ru_link}">
   <link rel="alternate" hreflang="x-default" href="{en_link}">
-  <meta name="theme-color" content="#0a0b0d" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+{init_script}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="4isper">
   <meta property="og:title" content="{attr(title)}">
@@ -200,6 +223,7 @@ def render_page(lang: str, app: dict) -> str:
       <nav class="nav" aria-label="{attr(ui['nav_aria'])}">
 {nav_html}
         <a class="nav-hide-sm" href="https://github.com/4isper" target="_blank" rel="noopener">GitHub ↗</a>
+{theme_btn}
         <span class="lang" aria-label="{attr(ui['lang_aria'])}">
 {lang_switch}
         </span>
@@ -255,6 +279,7 @@ def render_page(lang: str, app: dict) -> str:
       <p class="mono">4isper.zil → 4isper.com</p>
     </div>
   </footer>
+  <script src="/assets/js/theme.js" defer></script>
   <script src="/assets/js/lang.js" defer></script>
 </body>
 </html>

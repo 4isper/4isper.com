@@ -1,6 +1,6 @@
 /* 4isper.com — design tokens */
 :root {
-  color-scheme: dark light;
+  color-scheme: dark;
   --bg: #0a0b0d;
   --surface: #121418;
   --surface-2: #171a1f;
@@ -19,7 +19,8 @@
 }
 
 @media (prefers-color-scheme: light) {
-  :root {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
     --bg: #fafaf9;
     --surface: #ffffff;
     --surface-2: #f2f3f5;
@@ -31,6 +32,20 @@
     --accent-soft: #e6f4f1;
     --accent-line: #b9ded8;
   }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f2f3f5;
+  --border: #e4e6ea;
+  --border-strong: #c9ced6;
+  --text: #111316;
+  --muted: #5c6470;
+  --accent: #0e7a6b;
+  --accent-soft: #e6f4f1;
+  --accent-line: #b9ded8;
 }
 
 *,
@@ -189,6 +204,40 @@ p {
 .lang a[aria-current="true"] {
   background: var(--text);
   color: var(--bg);
+}
+
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.theme-toggle svg {
+  display: none;
+  width: 15px;
+  height: 15px;
+}
+
+:root[data-theme="dark"] .theme-icon-sun,
+:root[data-theme="light"] .theme-icon-moon {
+  display: block;
 }
 
 /* Hero */

@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>404 — page not found · 4isper</title>
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0b0d" id="theme-color">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('theme');
+        const theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {}
+    })();
+  </script>
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>

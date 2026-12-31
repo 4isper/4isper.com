@@ -356,3 +356,46 @@ test('every app with an EN screenshot set uses it on the EN page and only there'
     assert.ok(!ru.includes('/assets/screens-en/'), `${id}: RU page must not use the EN set`);
   }
 });
+
+test('theme: every page picks the saved theme in <head> before the stylesheet', () => {
+  const files = ['index.html', 'ru/index.html', '404.html', ...APP_IDS.flatMap((id) => [appPath(PAGES[0], id), appPath(PAGES[1], id)])];
+  for (const file of files) {
+    const html = read(file);
+    const head = html.split('</head>')[0];
+    const beforeCss = head.split('<link rel="stylesheet"')[0];
+    assert.ok(beforeCss.includes("localStorage.getItem('theme')"), `${file}: theme init must run before CSS`);
+    assert.ok(beforeCss.includes('prefers-color-scheme: light'), `${file}: theme init must respect system preference`);
+    assert.ok(head.includes('<meta name="theme-color" content="#0a0b0d" id="theme-color">'), `${file}: dynamic theme-color meta`);
+    assert.ok(!head.includes('media="(prefers-color-scheme'), `${file}: media-based theme-color metas should be gone`);
+  }
+});
+
+test('theme: header has a localized toggle button on every page with a header', () => {
+  const cases = [
+    ['index.html', 'Switch to light theme', 'Switch to dark theme'],
+    ['ru/index.html', 'Включить светлую тему', 'Включить тёмную тему'],
+  ];
+  for (const id of APP_IDS) {
+    cases.push([appPath(PAGES[0], id), 'Switch to light theme', 'Switch to dark theme']);
+    cases.push([appPath(PAGES[1], id), 'Включить светлую тему', 'Включить тёмную тему']);
+  }
+  for (const [file, toLight, toDark] of cases) {
+    const html = read(file);
+    const button = html.match(/<button class="theme-toggle"[^>]*>/);
+    assert.ok(button, `${file}: toggle button is missing`);
+    assert.match(button[0], /type="button"/, `${file}: type=button`);
+    assert.match(button[0], /\bhidden\b/, `${file}: button must be hidden until JS is ready`);
+    assert.ok(button[0].includes(`data-label-to-light="${toLight}"`), `${file}: label to light`);
+    assert.ok(button[0].includes(`data-label-to-dark="${toDark}"`), `${file}: label to dark`);
+    assert.ok(html.includes('src="/assets/js/theme.js"'), `${file}: theme.js`);
+    assert.ok(html.includes('class="theme-icon-sun"') && html.includes('class="theme-icon-moon"'), `${file}: sun and moon icons`);
+  }
+});
+
+test('theme: css supports a manual override on top of the system preference', () => {
+  const css = read('assets/css/style.css');
+  assert.match(css, /:root\[data-theme="light"\]\s*\{/);
+  assert.match(css, /:root:not\(\[data-theme="dark"\]\)\s*\{/);
+  assert.match(css, /\.theme-toggle\s*\{/);
+  assert.match(css, /\.theme-toggle\[hidden\]\s*\{[^}]*display:\s*none/);
+});
